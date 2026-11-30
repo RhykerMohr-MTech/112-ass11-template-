@@ -947,7 +947,7 @@ void test_roundtrip_sprintf_atoi_atof(void)
     }
 }
 
-/* Help meeeee*/
+
 /*
  * STEP 27: test_anagram_with_qsort
  *
