@@ -488,24 +488,24 @@ void test_memcpy_int_array(void)
 
 void test_memcpy_string_and_zero_bytes(void)
 {
-    char buf;
+    char buf[10];
 
     /* (1) Copy text including the null terminator */
     memset(buf, 'X', 9);
-    buf = '\0';
+    buf[9] = '\0';
     memcpy(buf, "hello", 6);
     TEST_ASSERT_EQUAL_STRING_MESSAGE("hello", buf, "buf should be \"hello\" after copying 6 bytes");
-    TEST_ASSERT_EQUAL_INT_MESSAGE('X', buf, "buf[6] should still be 'X'");
+    TEST_ASSERT_EQUAL_INT_MESSAGE('X', buf[6], "buf[6] should still be 'X'");
 
     /* (2) Copy 5 bytes without the null terminator */
     memset(buf, 'X', 9);
-    buf = '\0';
+    buf[9] = '\0';
     memcpy(buf, "hello", 5);
     TEST_ASSERT_EQUAL_MEMORY_MESSAGE("helloXXXX", buf, 9, "first 9 bytes of buf should be \"helloXXXX\"");
 
     /* (3) Copy 0 bytes */
     memset(buf, 'X', 9);
-    buf = '\0';
+    buf[9] = '\0';
     memcpy(buf, "hello", 0);
     TEST_ASSERT_EQUAL_INT_MESSAGE('X', buf, "buf[0] should still be 'X' after copying 0 bytes");
 }
@@ -527,18 +527,18 @@ void test_memcpy_string_and_zero_bytes(void)
 void test_memset_and_memcmp(void)
 {
 
-    unsigned char buf;
-    const unsigned char zeros = {0};
+    unsigned char buf[8];
+    const unsigned char zeros[8] = {0};
 
     memset(buf, 'A', 8);
-    TEST_ASSERT_EQUAL_INT_MESSAGE('A', buf, "last byte of buf should be 'A'");
+    TEST_ASSERT_EQUAL_INT_MESSAGE('A', buf[7], "last byte of buf should be 'A'");
 
     memset(buf, 0, 8);
     TEST_ASSERT_EQUAL_MEMORY_MESSAGE(zeros, buf, 8, "all 8 bytes of buf should be 0");
 
     memset(buf, 'B', 4);
-    TEST_ASSERT_EQUAL_INT_MESSAGE('B', buf, "4th byte (index 3) should be 'B'");
-    TEST_ASSERT_EQUAL_INT_MESSAGE(0, buf, "5th byte (index 4) should still be 0");
+    TEST_ASSERT_EQUAL_INT_MESSAGE('B', buf[3], "4th byte (index 3) should be 'B'");
+    TEST_ASSERT_EQUAL_INT_MESSAGE(0, buf[4], "5th byte (index 4) should still be 0");
 
     const char a[] = "abcdX";
     const char b[] = "abcdY";
@@ -565,15 +565,15 @@ void test_memset_and_memcmp(void)
 void test_strcpy_strcat(void)
 {
 
-    char buf;
+    char buf[20];
     memset(buf, 'X', 19);
-    buf = '\0';
+    buf[19] = '\0';
 
     char *ret = strcpy(buf, "abc");
     TEST_ASSERT_EQUAL_INT_MESSAGE(1, ret == buf, "strcpy() should return buf");
     TEST_ASSERT_EQUAL_STRING_MESSAGE("abc", buf, "buf should be \"abc\" after strcpy");
-    TEST_ASSERT_EQUAL_INT_MESSAGE('\0', buf, "buf should be '\\0'");
-    TEST_ASSERT_EQUAL_INT_MESSAGE('X', buf, "buf should still be 'X'");
+    TEST_ASSERT_EQUAL_INT_MESSAGE('\0', buf[3], "buf should be '\\0'");
+    TEST_ASSERT_EQUAL_INT_MESSAGE('X', buf[4], "buf should still be 'X'");
 
     ret = strcat(buf, "def");
     TEST_ASSERT_EQUAL_INT_MESSAGE(1, ret == buf, "strcat() should return buf");
@@ -644,7 +644,7 @@ void test_strchr(void)
 void test_sprintf_integers(void)
 {
 
-    char buf;
+    char buf[64];
     int n;
 
     n = sprintf(buf, "%d", 42);
